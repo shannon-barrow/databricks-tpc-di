@@ -167,7 +167,7 @@ FROM (
   with accounts as (
     select *
     FROM bronzeaccount
-    QUALIFY row_number() over (partition by accountid order by update_dt desc)
+    QUALIFY row_number() over (partition by accountid order by update_dt desc) = 1
   )
   SELECT
     bigint(concat(date_format(c.update_dt, 'yyyyMMdd'), a.accountid)) sk_accountid,
